@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}IDS — ML Models{% endblock %}
+{% block page_id %}models{% endblock %}
+{% block page_title %}ML Model Comparison{% endblock %}
+
+{% block content %}
+<!-- Model Cards Grid -->
+<div class="stats-grid mb-24">
+    {% for name, m in metrics.items() %}
+    <div class="model-card {% if name == 'Random Forest' %}best-model{% endif %}">
+        <div class="model-name">
+            <i class="fas fa-brain"></i> {{ name }}
+            {% if name == 'Random Forest' %}<span class="best-badge">Best</span>{% endif %}
+        </div>
+        {% set metric_list = [('Accuracy', m.accuracy), ('Precision', m.precision), ('Recall', m.recall), ('F1-Score', m.f1_score)] %}
+        {% for label, val in metric_list %}
+        <div class="metric-row">
+            <span class="metric-label">{{ label }}</span>
+            <span class="metric-value">{{ "%.2f"|format(val * 100) }}%</span>
+        </div>
+        <div class="metric-bar">
+            <div class="metric-bar-fill" style="width:{{ val * 100 }}%; background:{% if name == 'Random Forest' %}var(--accent-green){% else %}var(--accent-blue){% endif %};"></div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Charts Row -->
+<div class="grid-2">
+    <div class="panel">
+        <div class="panel-header">
+            <span class="panel-title"><i class="fas fa-chart-bar"></i> &nbsp;Accuracy &amp; F1-Score Comparison</span>
+        </div>
+        <div class="panel-body">
+            <div class="chart-container" style="height:320px;">
+                <canvas id="modelBarChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <span class="panel-title"><i class="fas fa-spider"></i> &nbsp;Radar Comparison</span>
+        </div>
+        <div class="panel-body">
+            <div class="chart-container" style="height:320px;">
+                <canvas id="modelRadarChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confusion Matrix -->
+<div class="panel">
+    <div class="panel-header">
+        <span class="panel-title"><i class="fas fa-th"></i> &nbsp;Confusion Matrix (Random Forest)</span>
+    </div>
+    <div class="panel-body">
+        <p style="text-align:center; color:var(--text-secondary); margin-bottom:16px; font-size:.85rem;">
+            Predicted (columns) vs Actual (rows) — Best model performance on test set
+        </p>
+        <div id="confusion-matrix" class="confusion-grid"></div>
+    </div>
+</div>
+{% endblock %}

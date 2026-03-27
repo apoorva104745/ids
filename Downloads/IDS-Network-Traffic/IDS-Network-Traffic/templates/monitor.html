@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}IDS — Traffic Monitor{% endblock %}
+{% block page_id %}monitor{% endblock %}
+{% block page_title %}Real-Time Traffic Monitor{% endblock %}
+
+{% block content %}
+<div class="panel">
+    <div class="panel-header">
+        <span class="panel-title"><i class="fas fa-broadcast-tower"></i> &nbsp;Live Network Traffic</span>
+        <span class="header-badge badge-live">Auto-refreshing every 4s</span>
+    </div>
+    <div class="panel-body no-padding">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Source IP</th>
+                        <th>Dest IP</th>
+                        <th>Src Port</th>
+                        <th>Dst Port</th>
+                        <th>Protocol</th>
+                        <th>Service</th>
+                        <th>Bytes</th>
+                        <th>Classification</th>
+                        <th>Confidence</th>
+                    </tr>
+                </thead>
+                <tbody id="traffic-tbody">
+                    <tr><td colspan="10" class="text-center" style="padding:40px; color:var(--text-muted);">Loading traffic data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

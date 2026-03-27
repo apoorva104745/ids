@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}IDS — Analyze Traffic{% endblock %}
+{% block page_id %}analyze{% endblock %}
+{% block page_title %}Analyze Network Traffic{% endblock %}
+
+{% block content %}
+<div class="panel">
+    <div class="panel-header">
+        <span class="panel-title"><i class="fas fa-search"></i> &nbsp;Manual Traffic Analysis</span>
+    </div>
+    <div class="panel-body">
+        <p style="color:var(--text-secondary); margin-bottom:20px; font-size:.88rem;">
+            Enter network traffic features below to classify the traffic using the trained ML model.
+        </p>
+
+        <form id="analyze-form" onsubmit="event.preventDefault(); analyzeTraffic();">
+            <div class="analyze-form">
+                <div class="form-group">
+                    <label for="src_ip">Source IP</label>
+                    <input type="text" id="src_ip" name="src_ip" placeholder="192.168.1.100" required />
+                </div>
+                <div class="form-group">
+                    <label for="dst_ip">Destination IP</label>
+                    <input type="text" id="dst_ip" name="dst_ip" placeholder="10.0.0.5" required />
+                </div>
+                <div class="form-group">
+                    <label for="src_port">Source Port</label>
+                    <input type="number" id="src_port" name="src_port" placeholder="49152" min="0" max="65535" required />
+                </div>
+                <div class="form-group">
+                    <label for="dst_port">Destination Port</label>
+                    <input type="number" id="dst_port" name="dst_port" placeholder="80" min="0" max="65535" required />
+                </div>
+                <div class="form-group">
+                    <label for="protocol">Protocol</label>
+                    <select id="protocol" name="protocol">
+                        <option value="TCP">TCP</option>
+                        <option value="UDP">UDP</option>
+                        <option value="ICMP">ICMP</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="service">Service</label>
+                    <select id="service" name="service">
+                        <option value="http">HTTP</option>
+                        <option value="https">HTTPS</option>
+                        <option value="ftp">FTP</option>
+                        <option value="ssh">SSH</option>
+                        <option value="smtp">SMTP</option>
+                        <option value="dns">DNS</option>
+                        <option value="telnet">Telnet</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="duration">Duration (seconds)</label>
+                    <input type="number" id="duration" name="duration" placeholder="0.5" step="0.01" min="0" required />
+                </div>
+                <div class="form-group">
+                    <label for="bytes_sent">Bytes Sent</label>
+                    <input type="number" id="bytes_sent" name="bytes_sent" placeholder="1024" min="0" required />
+                </div>
+                <div class="form-group">
+                    <label for="bytes_received">Bytes Received</label>
+                    <input type="number" id="bytes_received" name="bytes_received" placeholder="2048" min="0" required />
+                </div>
+                <div class="form-group">
+                    <label for="packets">Packet Count</label>
+                    <input type="number" id="packets" name="packets" placeholder="10" min="1" required />
+                </div>
+            </div>
+
+            <div style="margin-top:24px;">
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-robot"></i> &nbsp;Classify Traffic
+                </button>
+            </div>
+        </form>
+
+        <!-- Result -->
+        <div id="result-box" class="result-box">
+            <div class="result-classification" id="result-class">—</div>
+            <div class="result-details">
+                <div class="result-detail-item">
+                    <span class="label">Severity</span>
+                    <span class="value" id="result-severity">—</span>
+                </div>
+                <div class="result-detail-item">
+                    <span class="label">Confidence</span>
+                    <span class="value" id="result-confidence">—</span>
+                </div>
+                <div class="result-detail-item">
+                    <span class="label">Model Used</span>
+                    <span class="value" id="result-model">—</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

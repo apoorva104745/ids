@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}IDS Dashboard{% endblock %}</title>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- App CSS & JS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body data-page="{% block page_id %}dashboard{% endblock %}">
+
+<div class="app-wrapper">
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon"><i class="fas fa-shield-alt"></i></div>
+            <h1>NetGuard IDS</h1>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-label">Overview</div>
+                <a href="/" class="nav-item {% if request.path == '/' %}active{% endif %}">
+                    <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+                    Dashboard
+                </a>
+                <a href="/monitor" class="nav-item {% if request.path == '/monitor' %}active{% endif %}">
+                    <span class="nav-icon"><i class="fas fa-broadcast-tower"></i></span>
+                    Traffic Monitor
+                </a>
+                <a href="/alerts" class="nav-item {% if request.path == '/alerts' %}active{% endif %}">
+                    <span class="nav-icon"><i class="fas fa-bell"></i></span>
+                    Alerts
+                </a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-label">Analysis</div>
+                <a href="/models" class="nav-item {% if request.path == '/models' %}active{% endif %}">
+                    <span class="nav-icon"><i class="fas fa-brain"></i></span>
+                    ML Models
+                </a>
+                <a href="/analyze" class="nav-item {% if request.path == '/analyze' %}active{% endif %}">
+                    <span class="nav-icon"><i class="fas fa-search"></i></span>
+                    Analyze Traffic
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div>IDS v1.0 &mdash; ML Powered</div>
+            <div>KLE Technological University</div>
+        </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="flex items-center gap-16">
+                <button class="hamburger" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <span class="page-title">{% block page_title %}Dashboard{% endblock %}</span>
+            </div>
+            <div class="header-actions">
+                <span class="header-badge badge-live">System Active</span>
+                <button class="btn-refresh"><i class="fas fa-sync-alt"></i> Refresh</button>
+            </div>
+        </header>
+
+        <div class="page-body">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

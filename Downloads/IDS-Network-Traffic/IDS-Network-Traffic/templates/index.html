@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}IDS Dashboard — Home{% endblock %}
+{% block page_id %}dashboard{% endblock %}
+{% block page_title %}Dashboard Overview{% endblock %}
+
+{% block content %}
+<!-- Stat Cards -->
+<div class="stats-grid">
+    <div class="stat-card card-blue">
+        <div class="card-header">
+            <span class="card-label">Total Packets Analyzed</span>
+            <div class="card-icon"><i class="fas fa-network-wired"></i></div>
+        </div>
+        <div class="card-value" id="stat-total">—</div>
+        <div class="card-change change-up">+12.4% from last hour</div>
+    </div>
+
+    <div class="stat-card card-red">
+        <div class="card-header">
+            <span class="card-label">Malicious Detected</span>
+            <div class="card-icon"><i class="fas fa-bug"></i></div>
+        </div>
+        <div class="card-value" id="stat-malicious">—</div>
+        <div class="card-change change-down">Requires attention</div>
+    </div>
+
+    <div class="stat-card card-green">
+        <div class="card-header">
+            <span class="card-label">Detection Rate</span>
+            <div class="card-icon"><i class="fas fa-check-circle"></i></div>
+        </div>
+        <div class="card-value" id="stat-detection">—</div>
+        <div class="card-change change-up">Above baseline</div>
+    </div>
+
+    <div class="stat-card card-purple">
+        <div class="card-header">
+            <span class="card-label">Active Alerts</span>
+            <div class="card-icon"><i class="fas fa-exclamation-circle"></i></div>
+        </div>
+        <div class="card-value" id="stat-alerts">—</div>
+        <div class="card-change change-down">Action needed</div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="grid-2">
+    <!-- Hourly Traffic -->
+    <div class="panel">
+        <div class="panel-header">
+            <span class="panel-title"><i class="fas fa-chart-line"></i> &nbsp;Hourly Traffic &amp; Attacks</span>
+        </div>
+        <div class="panel-body">
+            <div class="chart-container" style="height: 300px;">
+                <canvas id="trafficChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attack Distribution -->
+    <div class="panel">
+        <div class="panel-header">
+            <span class="panel-title"><i class="fas fa-chart-pie"></i> &nbsp;Attack Distribution</span>
+        </div>
+        <div class="panel-body">
+            <div class="chart-container" style="height: 300px;">
+                <canvas id="attackPieChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
